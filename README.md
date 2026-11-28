@@ -105,7 +105,6 @@ OTD-Bypass — **не официальный продукт** bol-van или Flo
 ## Ссылки
 
 - [Скачать последнюю версию](https://github.com/peir36171-code/OTD-Bypass/releases)
-- [Основной README (для разработчиков)](README.md)
 - [Подробная спецификация возможностей](FEATURES.md)
 - [Исходный движок zapret](https://github.com/bol-van/zapret)
 - [Набор правил Flowseal](https://github.com/Flowseal/zapret-discord-youtube)
