@@ -1,0 +1,19 @@
+[package]
+name = "launcher"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "OTD-Bypass: единый установщик и лаунчер"
+
+[dependencies]
+shared = { workspace = true }
+zip = { workspace = true }
+sysinfo = { workspace = true }
+windows = { workspace = true }
+windows-service = { workspace = true }
+serde_json.workspace = true
+
+[build-dependencies]
+embed-resource = "3.0.12"

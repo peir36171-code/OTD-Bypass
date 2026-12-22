@@ -1,0 +1,35 @@
+[package]
+name = "gui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "OTD-Bypass GUI (Tauri 2 + Svelte 5)"
+
+[lib]
+name = "gui_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { workspace = true }
+
+[dependencies]
+shared = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tokio = { workspace = true }
+tauri = { workspace = true }
+tauri-plugin-global-shortcut = { workspace = true }
+tauri-plugin-notification = { workspace = true }
+tauri-plugin-single-instance = { workspace = true }
+tauri-plugin-autostart = { workspace = true }
+windows = { workspace = true }
+tauri-plugin-clipboard-manager = "2.5.0"
+
+[features]
+# по умолчанию — обычное окно; custom-protocol нужен для релизной сборки tauri
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

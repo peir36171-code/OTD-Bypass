@@ -1,0 +1,121 @@
+[workspace]
+resolver = "3"
+members = ["crates/shared", "crates/daemon", "crates/gui", "crates/launcher", "crates/release-signer", "third_party/warp-masque"]
+
+# Vendored h3 with the `cf-connect-ip` `:protocol` token Cloudflare's MASQUE
+# endpoint requires. See third_party/h3/PATCH.md.
+[patch.crates-io]
+h3 = { path = "third_party/h3" }
+
+[workspace.package]
+version = "2.0.4"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+authors = ["OTD PRODUCTION"]
+
+[workspace.dependencies]
+# Сериализация и обработка ошибок
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.152"
+thiserror = "2"
+anyhow = "1"
+
+# Логирование
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Асинхронное ядро (без тяжелого "full")
+tokio = { version = "1.54.1", features = [
+    "rt-multi-thread",
+    "macros",
+    "net",
+    "time",
+    "sync",
+    "process",
+    "io-util",
+    "signal",
+] }
+
+# Тестер стратегий, DoH и QUIC (единый TLS-стек rustls 0.23 + ring)
+reqwest = { version = "0.13.5", default-features = false, features = [
+    "rustls",
+    "http2",
+    "json",
+    "stream",
+    "hickory-dns",
+] }
+hickory-resolver = { version = "0.26.3", default-features = false, features = [
+    "tokio",
+    "https-ring",
+    "rustls-platform-verifier",
+] }
+quinn = { version = "0.11.12", default-features = false, features = [
+    "runtime-tokio",
+    "rustls-ring",
+] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+socket2 = "0.6.5"
+
+# Сниффер доменов (etherparse строго >= 0.21.1 из-за RUSTSEC-2026-0596)
+windivert = "0.6.0"
+etherparse = "0.21.1"
+tls-parser = "0.12.2"
+psl = "2.1"
+
+# Интеграция с Windows, служба, процессы, иконки
+windows-service = "0.8.1"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Threading",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_JobObjects",
+    "Win32_System_WindowsProgramming",
+    "Win32_System_SystemInformation",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_Storage_FileSystem",
+    "Wdk_Storage_FileSystem",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Dns",
+    "Win32_Networking_WinSock",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_System_Registry",
+    "Win32_UI_Shell",
+    "Win32_UI_Accessibility",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+] }
+sysinfo = { version = "0.40.1", default-features = false, features = ["system"] }
+
+# Обновления и криптография (zip строго >= 9.0.5 из-за RUSTSEC-2026-0429)
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
+ed25519-dalek = { version = "3.0.0", features = ["fast"] }
+sha2 = "0.11.1"
+base64 = "0.22"
+
+# Инструмент подписи релизов (не входит в поставку)
+getrandom = "0.2"
+
+# Tauri v2 (подключается только в crates/gui)
+tauri = { version = "2.12.7", features = ["tray-icon", "image-png"] }
+tauri-build = "2.7.6"
+tauri-plugin-global-shortcut = "2.4"
+tauri-plugin-notification = "2.8"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-autostart = "2.7"
+
+# Внутренние крейты workspace
+shared = { path = "crates/shared" }
+
+# Сжатие релизного бинарника до ~5-8 МБ
+[profile.release]
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

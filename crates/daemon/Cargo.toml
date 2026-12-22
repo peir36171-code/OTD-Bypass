@@ -1,0 +1,44 @@
+[package]
+name = "daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "OTD-Bypass: фоновая служба Windows для управления winws2.exe"
+
+[dependencies]
+shared = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tracing-appender = "0.2"
+tokio = { workspace = true }
+reqwest = { workspace = true }
+hickory-resolver = { workspace = true }
+quinn = { workspace = true }
+rustls = { workspace = true }
+socket2 = { workspace = true }
+windivert = { workspace = true }
+etherparse = { workspace = true }
+tls-parser = { workspace = true }
+psl = { workspace = true }
+windows-service = { workspace = true }
+windows = { workspace = true }
+sysinfo = { workspace = true }
+zip = { workspace = true }
+ed25519-dalek = { workspace = true }
+sha2 = { workspace = true }
+base64 = { workspace = true }
+rand = "0.9"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+webpki-roots = "1"
+aes = "0.9.4"
+ctr = "0.10.1"
+warp-masque = { version = "0.0.1", path = "../../third_party/warp-masque" }
+
+[dev-dependencies]
+tokio-test = "0.4"

@@ -1,0 +1,52 @@
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_configured_targets_and_rejects_unsafe_schemes() {
+        let target = parse_target_line("YouTube = \"https://youtube.com/path\"").unwrap();
+        assert_eq!(target.name, "YouTube");
+        assert_eq!(target.host, "youtube.com");
+        assert!(parse_target_line("Bad = \"http://example.com\"").is_none());
+        assert!(parse_target_line("# comment").is_none());
+    }
+
+    #[test]
+    fn creates_incompressible_sized_dpi_payload() {
+        let payload = dpi_payload();
+        assert_eq!(payload.len(), 65_536);
+        assert!(payload.windows(2).any(|pair| pair[0] != pair[1]));
+    }
+
+    #[test]
+    fn combined_score_weights_each_suite_independently() {
+        let standard = TestResult::from_counts("test".into(), 3, 0, 2, 0, 15);
+        let dpi = TestResult::from_counts("test".into(), 12, 0, 0, 0, 0);
+        let result = TestResult::from_combined(standard, dpi);
+        assert_eq!(result.score, 1_000);
+        assert_eq!(result.avg_ping_ms, 15);
+    }
+
+    #[test]
+    fn seventeen_default_targets() {
+        assert_eq!(DEFAULT_TARGETS.len(), 17);
+    }
+
+    #[test]
+    fn test_kind_parse() {
+        assert_eq!(TestKind::parse("standard"), Some(TestKind::Standard));
+        assert_eq!(TestKind::parse("dpi"), Some(TestKind::Dpi));
+        assert_eq!(TestKind::parse("combined"), Some(TestKind::Combined));
+        assert!(TestKind::parse("nope").is_none());
+    }
+
+    #[test]
+    fn status_and_score() {
+        let s = TestResult::from_counts("x".into(), 3, 0, 2, 0, 15);
+        assert_eq!(s.status, "success");
+        let p = TestResult::from_counts("x".into(), 2, 1, 1, 1, 0);
+        assert_eq!(p.status, "partial");
+        let f = TestResult::failed("x".into());
+        assert_eq!(f.status, "failed");
+    }
+}

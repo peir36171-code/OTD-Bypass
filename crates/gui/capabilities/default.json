@@ -1,0 +1,17 @@
+{
+  "identifier": "default",
+  "description": "Разрешения главного окна OTD-Bypass и окна подсказки ссылки",
+  "windows": ["main", "link-tip"],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "core:event:default",
+    "notification:default",
+    "clipboard-manager:allow-read-text",
+    "global-shortcut:allow-register",
+    "global-shortcut:allow-unregister",
+    "autostart:allow-enable",
+    "autostart:allow-disable",
+    "autostart:allow-is-enabled"
+  ]
+}
